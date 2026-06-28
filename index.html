@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reusable Pricing Cards</title>
+    <style>
+        /* Container for holding multiple cards */
+        .pricing-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            padding: 40px 20px;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Fixed and cleaned styling */
+        .pricing-card {
+            width: 300px;
+            background-color: #fff;
+            box-shadow: 0 0 10px #ccc; /* Fixed typo: box-shdow -> box-shadow */
+            padding: 20px; /* Increased padding for better breathing room */
+            border-radius: 8px;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 0;
+        }
+
+        .price {
+            font-size: 24px;
+            color: green;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .features {
+            list-style: none;
+            padding-left: 0;
+            margin: 15px 0;
+        }
+
+        .features li {
+            padding: 8px 4px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 4px;
+            margin-top: auto; /* Pushes button to the bottom if cards have uneven text */
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s ease;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pricing-wrapper" class="pricing-container"></div>
+
+    <script>
+        /**
+         * Reusable component factory function for Pricing Cards
+         */
+        function createPricingCard(title, price, features) {
+            // 1. Create the card container
+            const card = document.createElement('div');
+            card.className = 'pricing-card';
+
+            // 2. Build the features list items dynamically
+            const featuresHTML = features.map(feature => `<li>${feature}</li>`).join('');
+
+            // 3. Inject the structured HTML safely (Fixed the closing </h2> tag here)
+            card.innerHTML = `
+                <h2 class="title">${title}</h2>
+                <p class="price">${price}</p>
+                <ul class="features">
+                    ${featuresHTML}
+                </ul>
+                <button class="btn">Start Trial</button>
+            `;
+
+            // 4. Fix interactivity: Find the button inside this card and add a click event
+            const button = card.querySelector('.btn');
+            button.addEventListener('click', () => {
+                alert(`Thank you for choosing the ${title}!`);
+            });
+
+            return card;
+        }
+
+        // --- TESTING THE REUSABLE COMPONENT ---
+        const wrapper = document.getElementById('pricing-wrapper');
+
+        // Render Basic Plan
+        const basicPlan = createPricingCard(
+            'Basic Plan', 
+            '$9.99 /month', 
+            ['1 GB Storage', 'Basic Support', 'All Core Features']
+        );
+        
+        // Render an extra plan to test reusability
+        const proPlan = createPricingCard(
+            'Pro Plan', 
+            '$29.99 /month', 
+            ['50 GB Storage', '24/7 Priority Support', 'Advanced Analytics', 'All Core Features']
+        );
+
+        // Append components to the DOM
+        wrapper.appendChild(basicPlan);
+        wrapper.appendChild(proPlan);
+    </script>
+
+</body>
+</html>
